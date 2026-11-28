@@ -1,255 +1,617 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080b12">
-<meta name="description" content="WZX Digital Human interactive 3D concept preview">
-<title>WZX DIGITAL HUMAN · Preview</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>王智贤的个人空间</title>
 <style>
-:root{color-scheme:dark;--cyan:#73d9ff;--muted:#9ba8ba}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070a10;color:#eef4ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-#app{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 50% 36%,#182638 0%,#0a101b 45%,#06080d 100%)}
-#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.top{position:absolute;top:env(safe-area-inset-top,12px);left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.brand{font-weight:800;letter-spacing:.16em;font-size:12px;color:#cceeff;text-shadow:0 0 18px #58bde8}
-.status{font-size:11px;color:#a8b8c9;border:1px solid #ffffff20;background:#0b1420aa;padding:7px 10px;border-radius:99px}
-.panel{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:end;justify-content:space-between;pointer-events:none}
-.info{max-width:min(62%,360px);padding:13px 15px;border:1px solid #ffffff1c;background:#08111ddd;backdrop-filter:blur(16px);border-radius:17px;box-shadow:0 12px 40px #0007}
-.name{font-size:18px;font-weight:800;letter-spacing:.05em}.sub{font-size:11px;color:#9eb0c4;margin-top:3px}.hint{font-size:10px;color:#6e8299;margin-top:8px}
-.controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto;max-width:42%}
-button{border:1px solid #8bdfff55;background:#10243aee;color:#dff6ff;border-radius:13px;padding:11px 13px;font-size:12px;font-weight:700;box-shadow:0 5px 20px #0005;cursor:pointer;touch-action:manipulation}
-button:active{transform:scale(.96);background:#1b3d59}
-#toast{position:absolute;left:50%;top:18%;transform:translate(-50%,-8px);opacity:0;pointer-events:none;background:#101c2beF;border:1px solid #7edaff66;padding:10px 15px;border-radius:99px;font-size:12px;color:#d9f6ff;transition:.25s}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-#loading{position:absolute;inset:0;display:grid;place-items:center;background:#070a10;z-index:5;transition:opacity .5s}
-.loader{width:34px;height:34px;border:2px solid #294258;border-top-color:#75dcff;border-radius:50%;animation:spin .8s linear infinite}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#fff9f0 0%,#f0f8ff 50%,#e8f4fd 100%);min-height:100vh;color:#2d3748;overflow-x:hidden}
+.container{max-width:480px;margin:0 auto;padding:12px 16px}
+.card{background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,0.07);padding:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.6);opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.card.visible{opacity:1;transform:translateY(0)}
+.card h2{font-size:1.05em;margin-bottom:12px;color:#2d3748;display:flex;align-items:center;gap:6px}
+.header{text-align:center;padding:28px 20px;background:linear-gradient(135deg,#a78bfa 0%,#f472b6 50%,#fb923c 100%);color:#fff}
+.header h1{font-size:1.5em;margin-bottom:6px}
+.header p{font-size:0.9em;opacity:0.9}
+.btn{display:inline-block;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:12px;padding:12px 20px;font-size:0.9em;cursor:pointer;transition:transform .15s,box-shadow .15s;min-height:44px;-webkit-tap-highlight-color:transparent;line-height:1.4}
+.btn:active{transform:scale(0.95);box-shadow:0 2px 8px rgba(102,126,234,0.4)}
+.btn-green{background:linear-gradient(135deg,#48bb78,#38a169)}
+.btn-orange{background:linear-gradient(135deg,#ed8936,#dd6b20)}
+.btn-pink{background:linear-gradient(135deg,#ed64a6,#d53f8c)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{display:inline-block;background:#e6f4ff;color:#3182ce;padding:3px 10px;border-radius:20px;font-size:0.75em;margin:2px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.profile-item{background:#f7faff;border-radius:10px;padding:10px}
+.profile-item .label{font-size:0.72em;color:#718096;display:block;margin-bottom:2px}
+.profile-item .value{font-size:0.9em;font-weight:600}
+.vote-btn{display:block;width:100%;background:#f0f4ff;border:2px solid transparent;border-radius:12px;padding:12px;margin-bottom:8px;font-size:0.9em;cursor:pointer;text-align:left;transition:all .2s;-webkit-tap-highlight-color:transparent;min-height:44px}
+.vote-btn:active,.vote-btn.selected{border-color:#667eea;background:#e8edff;transform:scale(0.98)}
+.vote-result{margin-top:12px;padding:12px;background:#e8f5e8;border-radius:10px;font-size:0.9em;color:#276749;opacity:0;transition:opacity .4s}
+.vote-result.show{opacity:1}
+.hint{font-size:0.75em;color:#a0aec0;margin-bottom:10px}
+.quote-box{background:#fef3c7;border-radius:12px;padding:16px;margin-bottom:10px;min-height:50px;display:flex;align-items:center;transition:opacity .3s}
+.quote-box p{font-size:1em;line-height:1.5}
+.copy-hint{color:#48bb78;font-size:0.8em;margin-top:6px;opacity:0;transition:opacity .3s}
+.copy-hint.show{opacity:1}
+.game-score{font-size:0.85em;color:#718096;margin-bottom:8px}
+.math-question{font-size:1.3em;font-weight:700;margin:10px 0;text-align:center;min-height:40px}
+.math-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.math-opt{text-align:center}
+.math-opt.correct{background:linear-gradient(135deg,#48bb78,#38a169)}
+.math-opt.wrong{background:linear-gradient(135deg,#e53e3e,#c53030)}
+.chalk-area{position:relative;width:100%;height:160px;background:linear-gradient(135deg,#c6f6d5,#a7f3d0);border-radius:12px;margin:10px 0;overflow:hidden;cursor:crosshair}
+.chalk-target{position:absolute;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;transition:transform .2s;user-select:none}
+.chalk-target:active{transform:scale(1.4)}
+.chalk-controls{display:flex;justify-content:space-between;align-items:center}
+.chat-status{font-size:0.85em;padding:10px;background:#f7fafc;border-radius:10px;margin-bottom:10px;color:#4a5568}
+.chat-messages{max-height:240px;overflow-y:auto;margin-bottom:10px}
+.chat-message{padding:10px 14px;border-radius:14px;margin-bottom:6px;font-size:0.88em;max-width:85%;line-height:1.4;word-break:break-word}
+.chat-message.user{background:#667eea;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.chat-message.bot{background:#f0f4ff;color:#2d3748;margin-right:auto;border-bottom-left-radius:4px}
+.chat-input-area{display:flex;gap:8px}
+.chat-input{flex:1;padding:12px;border:2px solid #e2e8f0;border-radius:12px;font-size:0.9em;outline:none;min-height:44px;background:#fff}
+.chat-input:focus{border-color:#667eea}
+.chat-input:disabled{background:#f5f5f5;color:#a0aec0}
+.hidden{display:none!important}
+.survey-buttons{display:grid;gap:10px}
+.giscus-container{min-height:80px}
+.char-wrapper{perspective:600px;margin:0 auto 14px;width:200px;height:260px;display:flex;align-items:center;justify-content:center}
+.q-char{position:relative;width:120px;height:180px;transition:transform .5s ease;transform-style:preserve-3d}
+.q-head{width:64px;height:60px;background:#ffdbac;border-radius:50%;margin:0 auto;position:relative;z-index:2}
+.q-hair{position:absolute;top:-8px;left:8px;width:52px;height:30px;background:#2d3748;border-radius:50% 50% 20% 20%;z-index:3}
+.q-glasses{position:absolute;top:18px;left:10px;width:44px;height:16px;border:2.5px solid #2d3748;border-radius:6px;background:rgba(100,149,237,0.15);z-index:4}
+.q-mouth{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:14px;height:6px;border-radius:0 0 50% 50%;background:#e53e3e;z-index:3}
+.q-body{width:70px;height:56px;border-radius:14px;margin:4px auto 0;position:relative;z-index:1;transition:background .4s}
+.q-body.outfit-blue{background:#4299e1}
+.q-body.outfit-red{background:#e53e3e}
+.q-body.outfit-green{background:#38a169}
+.q-body.outfit-yellow{background:#ecc94b}
+.q-body.outfit-purple{background:#9f7aea}
+.q-arm{position:absolute;width:16px;height:40px;border-radius:8px;background:inherit;top:6px}
+.q-arm.left{left:-10px;transform:rotate(12deg)}
+.q-arm.right{right:-10px;transform:rotate(-12deg)}
+.q-leg{width:20px;height:36px;border-radius:0 0 8px 8px;background:#2d3748;margin:0 auto;position:relative}
+.q-shoe{width:26px;height:12px;background:#1a202c;border-radius:4px 4px 8px 8px;margin:-4px auto 0}
+.q-char-idle{animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.q-char-bounce{animation:bounce .5s ease}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.q-item{position:absolute;font-size:22px;z-index:5;cursor:pointer;transition:transform .3s;user-select:none}
+.q-item:active{transform:scale(1.3)}
+.q-item.item-book{top:100px;left:-8px}
+.q-item.item-controller{top:105px;right:-10px}
+.q-item.item-muffin{top:150px;left:50%;transform:translateX(-50%)}
+.char-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#loadingOverlay{position:fixed;inset:0;background:rgba(255,255,255,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .4s}
+#loadingOverlay.fade-out{opacity:0;pointer-events:none}
+.spinner{width:40px;height:40px;border:4px solid #e2e8f0;border-top-color:#667eea;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(min-width:700px){.panel{left:28px;right:28px;bottom:24px}.info{max-width:380px}.controls{max-width:none}.top{left:28px;right:28px}}
-@media(max-width:390px){.info{padding:10px 12px}.name{font-size:16px}.controls{gap:5px}button{padding:10px;font-size:11px}}
+footer{text-align:center;padding:20px;font-size:0.75em;color:#a0aec0}
+@media(min-width:500px){.container{padding:20px 24px}}
 </style>
 </head>
 <body>
-<div id="app">
-<canvas id="stage"></canvas>
-<div id="loading"><div><div class="loader"></div><div style="font-size:11px;color:#8ba5bb;margin-top:14px">正在构建数字形象…</div></div></div>
-<div class="top"><div class="brand">WZX / DIGITAL HUMAN</div><div class="status">3D CONCEPT · LIVE</div></div>
-<div id="toast">你好！我是 WZX。</div>
-<div class="panel">
-  <div class="info"><div class="name">WZX DIGITAL HUMAN</div><div class="sub">PHOTO-INSPIRED CHARACTER · V6</div><div class="hint">拖动旋转 · 双指缩放 · 点击动作按钮</div></div>
-  <div class="controls">
-    <button id="idle">待机</button><button id="wave">打招呼</button><button id="walk">走路</button><button id="turn">转身</button><button id="reset">重置</button>
+
+<div id="loadingOverlay">
+  <div class="spinner"></div>
+  <p>王智贤的空间加载中...</p>
+</div>
+
+<div class="container">
+
+<header class="card header">
+  <h1>👋 王智贤的空间</h1>
+  <p>Q版校园互动主页 · 数学学霸 · 熬夜选手</p>
+</header>
+
+<section class="card" id="characterSection">
+  <h2>🧑‍🎓 我的Q版形象</h2>
+  <div class="char-wrapper">
+    <div class="q-char q-char-idle" id="qCharacter">
+      <div class="q-head">
+        <div class="q-hair"></div>
+        <div class="q-glasses"></div>
+        <div class="q-mouth"></div>
+      </div>
+      <div class="q-body outfit-blue" id="qBody">
+        <div class="q-arm left"></div>
+        <div class="q-arm right"></div>
+      </div>
+      <div class="q-leg"></div>
+      <div class="q-shoe"></div>
+      <div class="q-item item-book" id="itemBook" title="点我互动">📖</div>
+      <div class="q-item item-controller" id="itemController" title="点我互动">🎮</div>
+      <div class="q-item item-muffin" id="itemMuffin" title="点我互动">🧁</div>
+    </div>
   </div>
-</div>
-</div>
-<script type="module">
-import * as THREE from 'https://esm.sh/three@0.160.0';
-const canvas=document.querySelector('#stage'),loading=document.querySelector('#loading');
-let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}
-catch(err){document.querySelector('#loading').innerHTML='<div style="max-width:280px;text-align:center;color:#c9d9e8;padding:24px">当前浏览器暂不支持 WebGL，建议使用最新版 Chrome 并开启硬件加速。</div>';throw err;}
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x080d16,8,20);
-const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,1.8,8.7);
-scene.add(new THREE.HemisphereLight(0xb9ddff,0x18202d,2.1));
-const key=new THREE.DirectionalLight(0xe6f4ff,3.1);key.position.set(-3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-const rim=new THREE.PointLight(0x4ebfff,18,12);rim.position.set(3,2.8,-2);scene.add(rim);
-const fill=new THREE.PointLight(0xff5266,5,8);fill.position.set(-3,1,2);scene.add(fill);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshStandardMaterial({color:0x111c29,roughness:.85,metalness:.15}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.48;floor.receiveShadow=true;scene.add(floor);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(1.18,.012,8,100),new THREE.MeshBasicMaterial({color:0x3f9fc7,transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2;ring.position.y=-1.465;scene.add(ring);
-const mat=(color,rough=.72,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-const skin=mat(0xe2b99e,.78),hair=mat(0x101319,.9),hairHi=mat(0x202630,.8),shirt=mat(0x18212d,.9),red=mat(0x9e2637,.72),navy=mat(0x142d4b,.78),pants=mat(0x171d27,.9),shoe=mat(0x10151d,.7),white=mat(0xf1f5f8,.45),black=mat(0x080b10,.3),metal=mat(0x9daab7,.28,.65);
-const group=new THREE.Group();scene.add(group);
-function ball(parent,name,pos,scale,material){const o=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),material);o.name=name;o.position.set(...pos);o.scale.set(...scale);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function box(parent,name,pos,size,material,bevel=0){let g;if(bevel){g=new THREE.BoxGeometry(...size,4,4,4)}else g=new THREE.BoxGeometry(...size);const o=new THREE.Mesh(g,material);o.name=name;o.position.set(...pos);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function limb(parent,name,a,b,r1,r2,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),16),material);m.name=name;m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-const torso=new THREE.Group();torso.position.y=-.12;group.add(torso);
-// hoodie torso and red/navy varsity jacket panels
-ball(torso,'hoodie',[0,.05,0],[.48,.63,.28],shirt);
-box(torso,'left red jacket',[-.31,.05,.018],[.22,.96,.36],red);
-box(torso,'right navy jacket',[.31,.05,.018],[.22,.96,.36],navy);
-box(torso,'zipper',[0,.06,.205],[.018,.88,.025],metal);
-box(torso,'hem',[0,-.43,.01],[.88,.09,.38],navy);
-for(let s of [-1,1]){box(torso,'pocket',[s*.29,-.22,.213],[.18,.18,.025],s<0?navy:red);box(torso,'pocket seam',[s*.29,-.125,.23],[.19,.012,.012],metal)}
-// neck, head
-limb(group,'neck',[0,.45,0],[0,.72,0],.14,.13,skin);
-const head=new THREE.Group();head.position.set(0,1.02,0);group.add(head);
-ball(head,'face',[0,0,0],[.39,.49,.34],skin);
-ball(head,'earL',[-.385,-.03,0],[.075,.12,.09],skin);ball(head,'earR',[.385,-.03,0],[.075,.12,.09],skin);
-ball(head,'hair cap',[0,.31,-.015],[.42,.27,.37],hair);
-for(let i=0;i<9;i++){const x=-.34+i*.085;const tuft=ball(head,'fringe',[x,.19,.245],[.09,.19,.11],i%3===0?hairHi:hair);tuft.rotation.z=(i-4)*-.055}
-ball(head,'sideburnL',[-.36,.02,.01],[.075,.22,.12],hair);ball(head,'sideburnR',[.36,.02,.01],[.075,.22,.12],hair);
-for(let s of [-1,1]){
- ball(head,'eyebrow',[s*.155,.095,.31],[.12,.025,.035],hair);
- ball(head,'eye white',[s*.15,.005,.314],[.09,.055,.025],white);
- ball(head,'iris',[s*.15,-.002,.338],[.034,.039,.014],mat(0x30251e,.3));
- ball(head,'pupil',[s*.15,-.002,.35],[.017,.024,.009],black);
- ball(head,'eye glint',[s*.14,.015,.36],[.009,.01,.006],white);
-}
-ball(head,'nose',[0,-.09,.34],[.055,.09,.065],skin);
-const mouth=ball(head,'mouth',[0,-.235,.307],[.085,.018,.012],mat(0x814d4b));
-const glasses=new THREE.Group();head.add(glasses);
-for(let s of [-1,1]){const frame=new THREE.Mesh(new THREE.TorusGeometry(.115,.012,8,32),black);frame.position.set(s*.15,.005,.36);glasses.add(frame);const lens=new THREE.Mesh(new THREE.CircleGeometry(.102,32),new THREE.MeshBasicMaterial({color:0x9ddcff,transparent:true,opacity:.07,side:THREE.DoubleSide}));lens.position.set(s*.15,.005,.355);glasses.add(lens);limb(glasses,'temple',[s*.26,.01,.35],[s*.43,.035,.02],.012,.009,black)}
-limb(glasses,'bridge',[-.04,.005,.36],[.04,.005,.36],.012,.012,black);
-// hood behind neck
-const hood=ball(torso,'hood',[0,.43,-.16],[.34,.34,.18],shirt);
-// articulated arms
-function makeArm(side){
- const shoulder=new THREE.Group();shoulder.position.set(side*.48,.32,0);torso.add(shoulder);
- limb(shoulder,'upper arm',[0,0,0],[side*.05,-.39,0],.13,.105,side<0?red:navy);
- const elbow=new THREE.Group();elbow.position.set(side*.05,-.39,0);shoulder.add(elbow);
- ball(elbow,'elbow joint',[0,0,0],[.105,.11,.105],skin);
- limb(elbow,'forearm',[0,0,0],[side*.03,-.37,.03],.105,.075,side<0?red:navy);
- ball(elbow,'hand',[side*.03,-.45,.06],[.09,.11,.075],skin);
- for(let f=0;f<4;f++){const x=side*.03+(f-1.5)*.034;limb(elbow,'finger',[x,-.48,.105],[x,-.555,.11],.018,.014,skin)}
- ball(elbow,'thumb',[side*.105,-.43,.105],[.035,.065,.035],skin);
- shoulder.userData.elbow=elbow;return shoulder
-}
-const armL=makeArm(-1),armR=makeArm(1);
-for(let s of [-1,1]){box(torso,'cuff',[s*.53,-.48,.01],[.17,.1,.3],s<0?navy:red)}
-// legs with pivots
-function makeLeg(side){const hip=new THREE.Group();hip.position.set(side*.22,-.58,0);group.add(hip);limb(hip,'thigh',[0,0,0],[0,-.48,0],.17,.14,pants);ball(hip,'knee',[0,-.49,0],[.14,.14,.14],pants);limb(hip,'shin',[0,-.49,0],[0,-.94,.015],.12,.095,pants);ball(hip,'shoe',[0,-1.02,.11],[.16,.095,.27],shoe);box(hip,'sole',[0,-1.105,.12],[.31,.035,.48],white);return hip}
-const legL=makeLeg(-1),legR=makeLeg(1);
-// small garment details: hoodie strings, collar seams, sleeve stripes
-for(let s of [-1,1]){limb(torso,'hood string',[s*.09,.34,.25],[s*.11,.04,.27],.012,.009,white);box(torso,'sleeve stripe',[s*.54,.12,.02],[.16,.045,.32],white)}
-// Tailored jacket seams, collar and small fasteners
-for(let side of [-1,1]){
-  limb(torso,'jacket seam',[side*.18,.48,.19],[side*.24,-.36,.20],.008,.008,metal);
-  ball(torso,'jacket snap',[side*.17,-.02,.225],[.018,.018,.012],metal);
-}
-const collarL=box(torso,'collar left',[-.12,.48,.19],[.18,.11,.09],navy);collarL.rotation.z=-.28;
-const collarR=box(torso,'collar right',[.12,.48,.19],[.18,.11,.09],red);collarR.rotation.z=.28;
-// Shoe laces and subtle trouser creases
-for(let side of [-1,1]){
-  for(let k=0;k<3;k++)box(group,'lace',[side*.22,-1.48+k*.025,.255],[.105,.009,.012],white);
-  limb(group,'trouser crease',[side*.22,-.78,.105],[side*.22,-1.25,.105],.006,.004,mat(0x303a49,.9));
-}
-// Fine hair locks add a layered silhouette without changing the reference hairstyle
-for(let i=0;i<7;i++){
-  const x=-.27+i*.09;
-  const lock=ball(head,'hair lock',[x,.35,.18],[.045,.17,.16],i%2?hair:hairHi);
-  lock.rotation.z=(i-3)*.10;
-}
+  <div class="char-controls">
+    <button class="btn btn-pink" id="rotateLeft">◀ 左旋</button>
+    <button class="btn btn-pink" id="rotateRight">右旋 ▶</button>
+    <button class="btn btn-green" id="randomOutfit">🎲 随机穿搭</button>
+  </div>
+  <div class="char-controls" style="margin-top:8px">
+    <button class="btn" id="clickChar">点我互动</button>
+  </div>
+</section>
 
-// subtle floor particles
-const dustGeo=new THREE.BufferGeometry(),dustN=90,dustPos=new Float32Array(dustN*3);for(let i=0;i<dustN;i++){dustPos[i*3]=(Math.random()-.5)*5;dustPos[i*3+1]=Math.random()*3-1;dustPos[i*3+2]=(Math.random()-.5)*3-1}
-dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0x8edfff,size:.018,transparent:true,opacity:.45}));scene.add(dust);
-let mode='idle',clock=new THREE.Clock(),waveTime=0,walkTime=0,turnTime=0,turnStart=0,turnFrom=0,turnTo=0,blinkTimer=2.5,blinkPhase=0;
-function setMode(m){mode=m;if(m==='wave')waveTime=0;if(m==='walk')walkTime=0;document.querySelectorAll('button').forEach(b=>b.style.borderColor='#8bdfff55');const b=document.getElementById(m);if(b)b.style.borderColor='#ffffff'}
-function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
-document.getElementById('idle').onclick=()=>setMode('idle');
-document.getElementById('wave').onclick=()=>{setMode('wave');toast('你好！很高兴见到你。')};
-document.getElementById('walk').onclick=()=>setMode('walk');
-document.getElementById('turn').onclick=()=>{setMode('turn');turnTime=0;turnStart=group.rotation.y;turnFrom=turnStart;turnTo=turnStart+Math.PI*2;toast('正在转身展示')};
-document.getElementById('reset').onclick=()=>{targetRot=0;group.rotation.set(0,0,0);group.position.set(0,0,0);legL.rotation.set(0,0,0);legR.rotation.set(0,0,0);armL.rotation.set(0,0,0);armR.rotation.set(0,0,0);armL.userData.elbow.rotation.set(0,0,0);armR.userData.elbow.rotation.set(0,0,0);camera.position.set(0,1.8,8.7);camera.lookAt(0,.05,0);setMode('idle');toast('视角已重置')};
-document.querySelectorAll('button').forEach(b=>b.addEventListener('touchstart',()=>{}, {passive:true}));
-// touch/mouse orbit and pinch zoom
-let targetRot=0,down=false,lastX=0,lastY=0,pinch=0;
-canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!down)return;targetRot+=(e.clientX-lastX)*.009;group.rotation.y=targetRot;lastX=e.clientX;lastY=e.clientY});
-canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);
-canvas.addEventListener('wheel',e=>{camera.position.z=THREE.MathUtils.clamp(camera.position.z+e.deltaY*.006,5.3,11);},{passive:true});
-let touches=[];canvas.addEventListener('touchstart',e=>{touches=[...e.touches];if(touches.length===2)pinch=Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY)},{passive:true});
-canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);camera.position.z=THREE.MathUtils.clamp(camera.position.z-(d-pinch)*.012,5.3,11);pinch=d}},{passive:true});
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
-torso.position.y=-.12+Math.sin(t*1.5)*.025;head.rotation.z=Math.sin(t*.8)*.018;
-armL.rotation.x=Math.sin(t*1.4)*.035;armR.rotation.x=-Math.sin(t*1.4)*.035;
-legL.rotation.x=0;legR.rotation.x=0;
-if(mode==='wave'){waveTime+=dt;armR.rotation.z=-Math.min(1.9,.85+Math.sin(waveTime*10)*.34);armR.rotation.x=-.3;armR.userData.elbow.rotation.z=-.65+Math.sin(waveTime*10)*.12;if(waveTime>3.2)setMode('idle')}else{armR.userData.elbow.rotation.z=0}
-if(mode==='walk'){walkTime+=dt;const a=Math.sin(walkTime*7)*.42;legL.rotation.x=a;legR.rotation.x=-a;armL.rotation.x=-a*.65;armR.rotation.x=a*.65;armL.userData.elbow.rotation.z=.08;armR.userData.elbow.rotation.z=-.08;group.position.y=Math.abs(Math.sin(walkTime*7))*.045;group.position.z=Math.sin(walkTime*1.15)*.16;if(walkTime>8){group.position.y=0;group.position.z=0;setMode('idle')}}
-else if(mode==='turn'){turnTime+=dt;const k=Math.min(1,turnTime/2.2);const smooth=k*k*(3-2*k);group.rotation.y=turnFrom+(turnTo-turnFrom)*smooth;if(k>=1){group.rotation.y=turnTo;targetRot=turnTo;setMode('idle')}}
-else{group.position.y=0;group.position.z=0;if(mode!=='wave'){armL.userData.elbow.rotation.z=0;armR.userData.elbow.rotation.z=0}}
-blinkTimer-=dt;if(blinkTimer<=0){blinkPhase=.16;blinkTimer=2.1+Math.random()*2.8}
-if(blinkPhase>0){blinkPhase-=dt;const v=Math.max(.08,Math.abs(blinkPhase-.08)/.08);head.children.forEach(o=>{if(o.name==='eye white'||o.name==='iris'||o.name==='pupil'||o.name==='eye glint')o.scale.y=(o.name==='eye white'?.055:o.name==='iris'?.039:o.name==='pupil'?.024:.01)*v})}
-else{head.children.forEach(o=>{if(o.name==='eye white')o.scale.y=.055;if(o.name==='iris')o.scale.y=.039;if(o.name==='pupil')o.scale.y=.024;if(o.name==='eye glint')o.scale.y=.01})}
-dust.rotation.y=t*.025;ring.rotation.z=t*.08;renderer.render(scene,camera)}
-animate();
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))}
-addEventListener('resize',resize);
-setTimeout(()=>{loading.style.opacity='0';setTimeout(()=>loading.remove(),550)},800);
-</script>
+<section class="card" id="profileSection">
+  <h2>📋 人物档案</h2>
+  <div class="profile-grid">
+    <div class="profile-item"><span class="label">姓名</span><span class="value">王智贤</span></div>
+    <div class="profile-item"><span class="label">坐标</span><span class="value">山东·菏泽</span></div>
+    <div class="profile-item"><span class="label">特点</span><span class="value">数学学霸 / 犯困选手 / 熬夜达人</span></div>
+    <div class="profile-item"><span class="label">标签</span><span class="value">
+      <span class="tag">Minecraft</span><span class="tag">FPS游戏</span><span class="tag">伤感音乐</span><span class="tag">幽默</span>
+    </span></div>
+  </div>
+  <button class="btn" id="copyProfile">📋 一键复制档案</button>
+  <p id="copyProfileHint" class="copy-hint">✓ 已复制到剪贴板</p>
+</section>
 
-<style>
-/* WZX interactive profile layer */
-#hub{position:absolute;inset:0;z-index:4;pointer-events:none}
-.hub-nav{position:absolute;top:58px;left:16px;right:16px;display:flex;gap:7px;overflow:auto;pointer-events:auto;scrollbar-width:none}
-.hub-nav button{white-space:nowrap;background:linear-gradient(135deg,#142b40dd,#241a35dd);border-color:#83dfff55;backdrop-filter:blur(18px);font-size:11px}
-.hub-nav button.active{background:linear-gradient(110deg,#17627b,#603c79);box-shadow:0 0 24px #52cfff55}
-#hub .sheet{position:absolute;left:14px;right:14px;top:112px;bottom:105px;max-width:620px;margin:auto;padding:18px;overflow:auto;pointer-events:auto;border:1px solid #9bdfff35;border-radius:24px;background:linear-gradient(145deg,#101d2beF,#171426ed);backdrop-filter:blur(24px);box-shadow:0 22px 80px #0009;opacity:0;transform:translateY(18px) scale(.98);visibility:hidden;transition:.32s cubic-bezier(.2,.8,.2,1)}
-#hub .sheet.open{opacity:1;transform:none;visibility:visible}
-.sheet h2{font-size:19px;margin:0 0 5px;letter-spacing:.04em}.sheet .lead{font-size:11px;color:#9db3c8;margin-bottom:16px;line-height:1.7}
-.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.profile-item{padding:12px;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(135deg,#ffffff0d,#7edbff08);min-width:0}
-.profile-item small{display:block;color:#8da5ba;font-size:10px;margin-bottom:5px}.profile-item b{font-size:13px;overflow-wrap:anywhere}
-.profile-item button{float:right;padding:6px 8px;font-size:10px;margin-top:-3px}
-.action-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.action-row button,.choice{background:linear-gradient(120deg,#15354c,#302447);border-color:#8cdbff55}
-.pill{display:inline-flex;padding:6px 9px;border-radius:99px;background:#70d8ff16;border:1px solid #70d8ff35;color:#bdeeff;font-size:10px;margin:3px}
-.poll-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:8px 0;text-align:left;padding:13px;border-radius:14px}
-.poll-option.selected{border-color:#80e1ff;background:linear-gradient(100deg,#15516b,#3a2852);box-shadow:0 0 20px #54cfff30}
-.bar{height:5px;background:#ffffff16;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ddaff,#bd83ff);transition:width .8s}
-#sheetToast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,12px);opacity:0;transition:.25s;background:#15283a;border:1px solid #8bdfff66;padding:10px 15px;border-radius:99px;font-size:11px;white-space:nowrap;box-shadow:0 8px 30px #0008}
-#sheetToast.show{opacity:1;transform:translate(-50%,0)}
-#hub .close{position:absolute;right:14px;top:12px;border-radius:50%;width:34px;height:34px;padding:0}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:390px){#hub .sheet{top:108px;bottom:112px;padding:14px}.profile-grid{gap:7px}.profile-item{padding:10px}}
-</style>
-<div id="hub">
- <div class="hub-nav">
-  <button data-open="profile">个人档案</button><button data-open="likes">偏好档案</button><button data-open="vote">小组评选</button><button data-open="quotes">语录互动</button>
- </div>
- <section class="sheet" id="profile">
-  <button class="close" data-close aria-label="关闭">×</button>
-  <h2>WZX / PERSONAL DATABASE</h2><div class="lead">人物资料 · 点击单项复制，也可以一次性复制整份档案</div>
-  <div class="profile-grid" id="profileGrid"></div>
-  <div class="action-row"><button id="copyAll">▣ 一键复制全部资料</button><button data-close>返回主界面</button></div>
- </section>
- <section class="sheet" id="likes">
-  <button class="close" data-close aria-label="关闭">×</button>
-  <h2>SUBTLE PREFERENCE</h2><div class="lead">一些不必说得太直白的小偏好。懂的人自然会懂。</div>
-  <div class="profile-item"><small>理想型氛围</small><b>比起同龄的热闹，更容易注意到成熟、从容、有分寸感的人。</b></div>
-  <div class="profile-item" style="margin-top:9px"><small>相处关键词</small><div><span class="pill">温柔但有主见</span><span class="pill">情绪稳定</span><span class="pill">有自己的生活</span><span class="pill">像姐姐一样可靠</span><span class="pill">会照顾人但不说教</span></div></div>
-  <div class="profile-item" style="margin-top:9px"><small>隐藏备注</small><b>有时候，真正让人心动的不是年龄，而是那份恰到好处的成熟与安心。</b></div>
- </section>
- <section class="sheet" id="vote">
-  <button class="close" data-close aria-label="关闭">×</button>
-  <h2>GROUP VOTE / 小组评选</h2><div class="lead">选出你觉得最符合 WZX 气质的相处风格。提交后显示本机即时结果（不上传服务器）。</div>
-  <div id="pollChoices"></div><div class="action-row"><button id="voteSubmit">提交选择</button><button id="voteReset">重新选择</button></div><div id="pollResult" class="profile-item" style="display:none;margin-top:12px"></div>
- </section>
- <section class="sheet" id="quotes">
-  <button class="close" data-close aria-label="关闭">×</button>
-  <h2>WZX QUOTE GENERATOR</h2><div class="lead">点击按钮，随机抽取一句专属回应。</div>
-  <div class="profile-item" id="quoteDisplay" style="font-size:18px;line-height:1.7;min-height:95px;display:grid;place-items:center;text-align:center">“我的老天爷啊……”</div>
-  <div class="action-row"><button id="newQuote">再来一句</button><button id="copyQuote">复制这句</button></div>
- </section>
+<section class="card" id="votingSection">
+  <h2>🏆 你觉得王智贤最像哪种？</h2>
+  <p class="hint">* 本机演示，非真实投票</p>
+  <button class="vote-btn" data-vote="1">💕 成熟温柔、让人安心</button>
+  <button class="vote-btn" data-vote="2">💪 独立有主见、做事靠谱</button>
+  <button class="vote-btn" data-vote="3">😄 幽默有趣、能聊到一起</button>
+  <button class="vote-btn" data-vote="4">🌙 外冷内热、细节里很温柔</button>
+  <div id="voteResult" class="vote-result"></div>
+</section>
+
+<section class="card" id="quoteSection">
+  <h2>💬 王智贤语录</h2>
+  <div class="quote-box"><p id="quoteText">点击按钮生成一条语录</p></div>
+  <div class="btn-row">
+    <button class="btn btn-orange" id="generateQuote">🎲 随机生成</button>
+    <button class="btn btn-green" id="copyQuote">📋 复制</button>
+  </div>
+  <p id="copyQuoteHint" class="copy-hint">✓ 已复制到剪贴板</p>
+</section>
+
+<section class="card" id="mathGameSection">
+  <h2>🧮 数学挑战</h2>
+  <div class="game-score">得分：<strong id="mathScore">0</strong> 分</div>
+  <div class="math-question" id="mathQuestion">点击下方按钮开始挑战</div>
+  <div class="math-options" id="mathOptions">
+    <button class="btn math-opt" id="startMathGame" style="grid-column:span 2">开始挑战</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn" id="mathContinue">继续挑战</button>
+    <button class="btn btn-pink" id="mathReset">重置分数</button>
+  </div>
+</section>
+
+<section class="card" id="chalkGameSection">
+  <h2>🖍️ 粉笔大战</h2>
+  <p class="hint">点击粉笔投掷，击中移动目标得分</p>
+  <div class="chalk-area" id="chalkGameArea">
+    <div class="chalk-target" id="chalkTarget">🎯</div>
+  </div>
+  <div class="chalk-controls">
+    <span>得分：<strong id="chalkScore">0</strong></span>
+    <span>连击：<strong id="chalkCombo">0</strong></span>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-green" id="startChalkGame">开始游戏</button>
+    <button class="btn btn-pink" id="resetChalk">重置</button>
+  </div>
+</section>
+
+<section class="card" id="aiChatSection">
+  <h2>🤖 AI聊天</h2>
+  <div id="chatStatus" class="chat-status"><p>正在检测设备能力...</p></div>
+  <div id="chatMessages" class="chat-messages hidden"></div>
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" class="chat-input" placeholder="和AI说点..." disabled>
+    <button class="btn" id="chatSend" disabled>发送</button>
+  </div>
+  <div class="btn-row"><button class="btn btn-pink" id="clearChat">清空对话</button></div>
+</section>
+
+<section class="card" id="surveySection">
+  <h2>📝 互动问卷</h2>
+  <div class="survey-buttons">
+    <button class="btn btn-orange" id="surveyA">📋 问卷 A</button>
+    <button class="btn btn-green" id="surveyB">📋 问卷 B</button>
+  </div>
+</section>
+
+<section class="card" id="commentsSection">
+  <h2>💬 评论区</h2>
+  <div class="giscus-container">
+    <div id="giscusLoading" style="text-align:center;padding:20px;color:#718096;font-size:0.85em">加载评论区中...</div>
+    <div class="giscus" id="giscusContainer"></div>
+  </div>
+</section>
+
 </div>
-<div id="sheetToast">已复制</div>
+
+<footer>
+  <p>© 王智贤的个人空间 · Q版校园风格</p>
+  <p>部署: GitHub Pages · 单文件 HTML</p>
+</footer>
+
 <script>
-(()=>{
- const data=[["姓名","王智贤"],["英文代号","Hikz"],["年龄","18岁"],["性别","男"],["地区","山东省菏泽市"],["微信号","wzx-j061208"],["抖音号","67144456124"],["三角洲ID","iisknm"]];
- const grid=document.getElementById('profileGrid');
- data.forEach(([k,v])=>{const el=document.createElement('div');el.className='profile-item';el.innerHTML=`<small>${k}</small><b>${v}</b><button data-copy="${encodeURIComponent(v)}">复制</button>`;grid.append(el)});
- const toast=document.getElementById('sheetToast');let toastTimer;
- function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1700)}
- async function copy(t){try{await navigator.clipboard.writeText(t);notify('已复制到剪贴板')}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();notify('已复制到剪贴板')}}
- document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-copy]');if(c){copy(decodeURIComponent(c.dataset.copy));return}
-  const op=e.target.closest('[data-open]');if(op){document.querySelectorAll('#hub .sheet').forEach(x=>x.classList.remove('open'));document.getElementById(op.dataset.open).classList.add('open');document.querySelectorAll('.hub-nav button').forEach(x=>x.classList.toggle('active',x===op));return}
-  if(e.target.closest('[data-close]')){document.querySelectorAll('#hub .sheet').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.hub-nav button').forEach(x=>x.classList.remove('active'))}
- });
- document.getElementById('copyAll').onclick=()=>copy(data.map(x=>x[0]+'：'+x[1]).join('\n'));
- const choices=['成熟温柔、让人安心','独立有主见、做事靠谱','幽默有趣、能聊到一起','外冷内热、细节里很温柔'];let selected=-1;
- const host=document.getElementById('pollChoices');
- choices.forEach((v,i)=>{const b=document.createElement('button');b.className='poll-option';b.textContent=v;b.onclick=()=>{selected=i;host.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('selected',j===i))};host.append(b)});
- document.getElementById('voteSubmit').onclick=()=>{if(selected<0){notify('先选择一个选项');return}const r=document.getElementById('pollResult');r.style.display='block';r.innerHTML=`<b>已记录本次选择</b><div style="font-size:12px;color:#b6c7d8;margin-top:7px">${choices[selected]}</div><div class="bar"><i style="width:${45+selected*11}%"></i></div><small style="color:#829bb2">本机演示结果，不代表真实群体统计</small>`;notify('正在生成评选结果…')};
- document.getElementById('voteReset').onclick=()=>{selected=-1;host.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));document.getElementById('pollResult').style.display='none'};
- const quotes=['我的老天爷啊，这也太离谱了。','666，这波我愿称之为艺术。','nb了，真有你的。','不是，等一下，让我捋捋。','这题我会，先让我睡五分钟。','主打一个稳中带皮。'];let current=quotes[0];
- function roll(){const d=document.getElementById('quoteDisplay');d.animate([{opacity:.2,transform:'translateY(8px) scale(.98)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});current=quotes[Math.floor(Math.random()*quotes.length)];d.textContent='“'+current+'”'}
- document.getElementById('newQuote').onclick=roll;document.getElementById('copyQuote').onclick=()=>copy(current);
+/* ===== 工具函数 ===== */
+function $(id){return document.getElementById(id)}
+function showHint(el){if(!el)return;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function randomItem(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+/* ===== 加载遮罩 ===== */
+window.addEventListener('load',function(){
+  setTimeout(function(){$('loadingOverlay').classList.add('fade-out')},600)
+})
+
+/* ===== 滚动动画 ===== */
+(function initScrollReveal(){
+  var cards=document.querySelectorAll('.card')
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})
+  },{threshold:0.08})
+  cards.forEach(function(c){obs.observe(c)})
+})()
+
+/* ===== Q版人物 ===== */
+(function initCharacter(){
+  var char=$('qCharacter')
+  var body=$('qBody')
+  var rotation=0
+  var outfits=['outfit-blue','outfit-red','outfit-green','outfit-yellow','outfit-purple']
+
+  $('rotateLeft').addEventListener('click',function(){
+    rotation-=15
+    char.style.transform='rotateY('+rotation+'deg)'
+  })
+  $('rotateRight').addEventListener('click',function(){
+    rotation+=15
+    char.style.transform='rotateY('+rotation+'deg)'
+  })
+  $('randomOutfit').addEventListener('click',function(){
+    var cur=body.className.replace('q-body ','')
+    var pool=outfits.filter(function(o){return o!==cur})
+    var pick=randomItem(pool)
+    body.className='q-body '+pick
+    char.classList.remove('q-char-bounce')
+    void char.offsetWidth
+    char.classList.add('q-char-bounce')
+  })
+  $('clickChar').addEventListener('click',function(){
+    char.classList.remove('q-char-bounce')
+    void char.offsetWidth
+    char.classList.add('q-char-bounce')
+    var lines=['我的老天爷啊！','666','nb了','滚','你有病吧','上课好困...','熬夜第一名']
+    var speech=document.createElement('div')
+    speech.textContent=randomItem(lines)
+    speech.style.cssText='position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#fff;padding:4px 10px;border-radius:12px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,0.15);z-index:10;white-space:nowrap'
+    char.appendChild(speech)
+    setTimeout(function(){speech.style.opacity='0';setTimeout(function(){speech.remove()},300)},1800)
+  })
+  ['itemBook','itemController','itemMuffin'].forEach(function(id){
+    var el=$(id)
+    if(!el)return
+    el.addEventListener('click',function(){
+      el.style.transform='scale(1.5)'
+      setTimeout(function(){el.style.transform=''},200)
+      var tips={itemBook:'数学学霸的日常',itemController:'游戏时间到',itemMuffin:'下午茶时间'}
+      var tip=document.createElement('div')
+      tip.textContent=tips[id]
+      tip.style.cssText='position:absolute;top:-40px;left:50%;transform:translateX(-50%);background:#fef3c7;padding:4px 10px;border-radius:10px;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,0.1);z-index:10;white-space:nowrap'
+      char.appendChild(tip)
+      setTimeout(function(){tip.remove()},1500)
+    })
+  })
+})()
+
+/* ===== 人物档案复制 ===== */
+(function initProfileCopy(){
+  $('copyProfile').addEventListener('click',function(){
+    var text='王智贤 — 个人档案\n坐标：山东·菏泽\n特点：数学学霸 / 犯困选手 / 熬夜达人\n标签：Minecraft, FPS游戏, 伤感音乐, 幽默\n口头禅：我的老天爷啊, 666, nb了, 滚'
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){showHint($('copyProfileHint'))}).catch(function(){fallbackCopy(text)})
+    }else{fallbackCopy(text)}
+  })
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0'
+    document.body.appendChild(ta);ta.select()
+    try{document.execCommand('copy');showHint($('copyProfileHint'))}catch(e){alert('请手动复制')}
+    document.body.removeChild(ta)
+  }
+})()
+
+/* ===== 人物评选 ===== */
+(function initVoting(){
+  var results={
+    '1':'你选择了「成熟温柔、让人安心」。本机演示，感谢参与！',
+    '2':'你选择了「独立有主见、做事靠谱」。本机演示，感谢参与！',
+    '3':'你选择了「幽默有趣、能聊到一起」。本机演示，感谢参与！',
+    '4':'你选择了「外冷内热、细节里很温柔」。本机演示，感谢参与！'
+  }
+  var btns=document.querySelectorAll('.vote-btn')
+  var resultEl=$('voteResult')
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('selected')})
+      btn.classList.add('selected')
+      resultEl.textContent=results[btn.dataset.vote]
+      resultEl.classList.add('show')
+    })
+  })
+})()
+
+/* ===== 口头禅生成器 ===== */
+(function initQuotes(){
+  var quotes=[
+    '我的老天爷啊，这也太离谱了。',
+    '666，这波我愿称之为艺术。',
+    'nb了，真有你的。',
+    '不是，等一下，让我捋捋。',
+    '滚。（微笑）',
+    '你有病吧，但是我也爱你。',
+    '我的老天爷啊，这道数学题比期末考试还难。',
+    '上课犯困是我的天赋异禀。',
+    '熬夜到凌晨三点还精神，我是不是天才？',
+    'Minecraft里手搓曹州一中，情怀拉满。',
+    '双头爱神博弈全装队思路，我研究了三遍。',
+    '躺在床上刷手机才是人生巅峰。',
+    '陈绮贞唱《不老女神》的时候我哭得最惨。',
+    '我的国庆安排：床上睡觉。',
+    'SB？我不SB，我只是幽默。',
+    '我的老天爷啊，这手机又卡了。',
+    '666，这题居然做出来了。',
+    'nb了，这代码跑通了。',
+    '滚出去，我在思考人生。',
+    '你有病吧，但是我还是想和你聊天。'
+  ]
+  var currentQuote=''
+  $('generateQuote').addEventListener('click',function(){
+    currentQuote=randomItem(quotes)
+    var box=$('quoteText')
+    box.style.opacity='0'
+    setTimeout(function(){box.textContent=currentQuote;box.style.opacity='1'},200)
+  })
+  $('copyQuote').addEventListener('click',function(){
+    if(!currentQuote||currentQuote==='点击按钮生成一条语录'){alert('先生成一条语录再复制');return}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentQuote).then(function(){showHint($('copyQuoteHint'))}).catch(function(){alert('复制失败')})
+    }else{
+      var ta=document.createElement('textarea');ta.value=currentQuote;ta.style.cssText='position:fixed;opacity:0'
+      document.body.appendChild(ta);ta.select()
+      try{document.execCommand('copy');showHint($('copyQuoteHint'))}catch(e){alert('复制失败')}
+      document.body.removeChild(ta)
+    }
+  })
+})()
+
+/* ===== 数学小游戏 ===== */
+(function initMathGame(){
+  var score=0
+  var currentCorrect=null
+  var playing=false
+
+  function genQuestion(){
+    var ops=['+','-','×']
+    var op=randomItem(ops)
+    var a=Math.floor(Math.random()*20)+1
+    var b=Math.floor(Math.random()*20)+1
+    if(op==='-'&&b>a){var t=a;a=b;b=t}
+    var correct
+    if(op==='+')correct=a+b
+    else if(op==='-')correct=a-b
+    else correct=a*b
+    currentCorrect=correct
+
+    var options=new Set([correct])
+    while(options.size<4){
+      var wrong=correct+(Math.floor(Math.random()*11)-5)
+      if(wrong!==correct&&wrong>=0)options.add(wrong)
+    }
+    var arr=Array.from(options).sort(function(){return Math.random()-0.5})
+
+    $('mathQuestion').textContent=a+' '+op+' '+b+' = ?'
+    $('mathScore').textContent=score
+
+    var container=$('mathOptions')
+    container.innerHTML=''
+    arr.forEach(function(opt){
+      var btn=document.createElement('button')
+      btn.className='btn math-opt'
+      btn.textContent=opt
+      btn.addEventListener('click',function(){
+        if(!playing)return
+        if(opt===correct){
+          score+=10
+          btn.classList.add('correct')
+          $('mathQuestion').textContent='✓ 正确！+10分'
+          $('mathQuestion').style.color='#48bb78'
+        }else{
+          btn.classList.add('wrong')
+          $('mathQuestion').textContent='✗ 正确答案是 '+correct
+          $('mathQuestion').style.color='#e53e3e'
+        }
+        playing=false
+        $('mathScore').textContent=score
+      })
+      container.appendChild(btn)
+    })
+    playing=true
+  }
+
+  $('startMathGame').addEventListener('click',genQuestion)
+  $('mathContinue').addEventListener('click',function(){
+    $('mathQuestion').style.color=''
+    genQuestion()
+  })
+  $('mathReset').addEventListener('click',function(){
+    score=0
+    $('mathScore').textContent='0'
+    $('mathQuestion').textContent='分数已重置，点击继续挑战'
+    $('mathQuestion').style.color=''
+    $('mathOptions').innerHTML='<button class="btn math-opt" style="grid-column:span 2">点击开始</button>'
+    $('mathOptions').querySelector('button').addEventListener('click',genQuestion)
+  })
+})()
+
+/* ===== 粉笔头小游戏 ===== */
+(function initChalkGame(){
+  var area=$('chalkGameArea')
+  var target=$('chalkTarget')
+  var score=0
+  var combo=0
+  var playing=false
+  var moveTimer=null
+
+  function moveTarget(){
+    if(!playing)return
+    var maxX=area.offsetWidth-40
+    var maxY=area.offsetHeight-40
+    target.style.left=(Math.random()*Math.max(maxX,10))+'px'
+    target.style.top=(Math.random()*Math.max(maxY,10))+'px'
+  }
+
+  function startGame(){
+    playing=true
+    score=0;combo=0
+    $('chalkScore').textContent='0'
+    $('chalkCombo').textContent='0'
+    moveTarget()
+    moveTimer=setInterval(moveTarget,2000)
+  }
+
+  target.addEventListener('click',function(e){
+    if(!playing)return
+    combo++
+    var points=combo>=5?15:(combo>=3?10:5)
+    score+=points
+    $('chalkScore').textContent=score
+    $('chalkCombo').textContent=combo
+    target.style.transform='scale(1.6)'
+    setTimeout(function(){target.style.transform=''},150)
+  })
+
+  area.addEventListener('click',function(e){
+    if(!playing)return
+    if(e.target!==target){
+      combo=0
+      $('chalkCombo').textContent='0'
+    }
+  })
+
+  $('startChalkGame').addEventListener('click',startGame)
+  $('resetChalk').addEventListener('click',function(){
+    playing=false
+    clearInterval(moveTimer)
+    score=0;combo=0
+    $('chalkScore').textContent='0'
+    $('chalkCombo').textContent='0'
+    target.style.left='40%';target.style.top='40%'
+  })
+})()
+
+/* ===== AI聊天 ===== */
+(function initChat(){
+  var statusEl=$('chatStatus')
+  var messagesEl=$('chatMessages')
+  var inputEl=$('chatInput')
+  var sendEl=$('chatSend')
+  var webgpuSupported=navigator.gpu?true:false
+  var aiMode='demo'
+
+  function setStatus(html){statusEl.innerHTML=html}
+
+  if(webgpuSupported){
+    setStatus('<p style="color:#48bb78">✓ WebGPU 可用。本地AI模型未加载，当前使用演示模式。如需本地推理，请集成 WebLLM + Qwen 模型。</p>')
+  }else{
+    setStatus('<p style="color:#ed8936">⚠ 当前设备不支持 WebGPU。AI聊天使用演示模式（固定回复），不代表真正的AI对话。</p>')
+  }
+
+  function addMsg(sender,text){
+    var div=document.createElement('div')
+    div.className='chat-message '+sender
+    div.textContent=text
+    messagesEl.appendChild(div)
+    messagesEl.scrollTop=messagesEl.scrollHeight
+  }
+
+  var demoReplies=[
+    '我的老天爷啊，这个问题我还在思考...（演示模式，回复有限）',
+    '666，你居然能问出这种问题。我目前是演示模式，等本地AI模型加载好才能真聊。',
+    'nb了。我现在是固定回复，不是真AI。等WebLLM跑起来就升级了。',
+    '不是，等一下让我捋捋...（演示模式回复，请理解）',
+    '滚？不滚，我在等你问更多。但我是演示模式，回复就这么多。',
+    '上课犯困的我现在也困了...（演示模式）你还有什么想聊的？',
+    'Minecraft里建个曹州一中比回答你快多了。（演示模式）',
+    '你有病吧但是我还是想回答你：我是演示模式，固定回复而已。'
+  ]
+
+  function sendMsg(){
+    var text=inputEl.value.trim()
+    if(!text)return
+    addMsg('user',text)
+    inputEl.value=''
+
+    var loading=addMsg('bot','...')
+    setTimeout(function(){
+      loading.remove()
+      addMsg('bot',randomItem(demoReplies))
+    },700+Math.random()*500)
+  }
+
+  sendEl.addEventListener('click',sendMsg)
+  inputEl.addEventListener('keypress',function(e){if(e.key==='Enter')sendMsg()})
+  $('clearChat').addEventListener('click',function(){
+    messagesEl.innerHTML=''
+    messagesEl.classList.remove('hidden')
+    addMsg('bot','对话已清空。我是演示模式，等本地AI模型加载好再聊真话。')
+  })
+
+  messagesEl.classList.remove('hidden')
+  addMsg('bot','你好！我是王智贤的AI助手（演示模式）。当前使用固定回复，不是真正的AI对话。等设备支持 WebLLM 后可以升级。有什么想聊的？')
+  inputEl.disabled=false
+  sendEl.disabled=false
+})()
+
+/* ===== 腾讯问卷 ===== */
+(function initSurveys(){
+  $('surveyA').addEventListener('click',function(){
+    window.open('https://wj.qq.com/s2/28866615/u7r0/','_blank','noopener')
+  })
+  $('surveyB').addEventListener('click',function(){
+    window.open('https://wj.qq.com/s2/28866665/fn68/','_blank','noopener')
+  })
+})()
+
+/* ===== Giscus 评论区 ===== */
+(function initGiscus(){
+  var script=document.createElement('script')
+  script.src='https://giscus.app/client.js'
+  script.setAttribute('data-repo','lubuluofenlu-creator/wangzhixian')
+  script.setAttribute('data-repo-id','R_kgDOUv4b0Q')
+  script.setAttribute('data-category','Announcements')
+  script.setAttribute('data-category-id','DIC_kwDOUv4b0c4DJfvv')
+  script.setAttribute('data-mapping','pathname')
+  script.setAttribute('data-strict','0')
+  script.setAttribute('data-reactions-enabled','1')
+  script.setAttribute('data-emit-metadata','1')
+  script.setAttribute('data-input-position','top')
+  script.setAttribute('data-theme','light')
+  script.setAttribute('data-lang','zh-CN')
+  script.crossOrigin='anonymous'
+  script.async=true
+  var container=$('giscusContainer')
+  if(container)container.appendChild(script)
+  script.addEventListener('error',function(){
+    var loading=$('giscusLoading')
+    if(loading)loading.textContent='评论区加载失败，请检查网络连接或仓库设置'
+  })
+  setTimeout(function(){
+    var loading=$('giscusLoading')
+    if(loading&&loading.parentNode&&document.querySelector('.giscus .giscus-frame')){
+      loading.style.display='none'
+    }
+  },4000)
 })();
 </script>
-
-</body></html>
+</body>
+</html>
