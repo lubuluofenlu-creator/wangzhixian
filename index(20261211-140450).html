@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="WANG ZHI XIAN · 王智贤的个人数字空间">
+<title>WZX — 王智贤的数字宇宙</title>
+<style>
+:root{
+  --bg:#07090d;--panel:rgba(18,23,31,.78);--panel2:rgba(26,33,44,.72);
+  --line:rgba(190,211,235,.14);--text:#edf3fb;--muted:#8d9aaa;
+  --blue:#76baff;--cyan:#70e0e8;--gold:#d6bd8c;--red:#e16f70;
+  --shadow:0 18px 60px rgba(0,0,0,.36);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2a3d 0%,#0b111a 36%,#07090d 72%);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+#boot{position:fixed;inset:0;z-index:99;background:#050608;display:grid;place-items:center;overflow:hidden;transition:opacity .65s ease,visibility .65s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,170,210,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,210,.055) 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:radial-gradient(ellipse,#000,transparent 72%);mask-image:radial-gradient(ellipse,#000,transparent 72%)}
+.boot-core{width:150px;height:150px;position:relative;filter:drop-shadow(0 0 30px rgba(81,161,220,.28));animation:coreFloat 3.5s ease-in-out infinite}
+.boot-core:before,.boot-core:after{content:"";position:absolute;inset:8px;border-radius:42% 58% 64% 36% / 42% 39% 61% 58%;background:radial-gradient(circle at 32% 26%,#6d7c88 0,#252d37 17%,#090c11 49%,#020304 72%);box-shadow:inset 9px 8px 20px rgba(205,230,255,.18),inset -14px -16px 28px #000,0 0 0 1px rgba(153,203,235,.22);animation:morph 5s ease-in-out infinite}
+.boot-core:after{inset:25px;border:1px solid rgba(130,205,245,.45);background:transparent;box-shadow:0 0 18px rgba(92,181,230,.24),inset 0 0 18px rgba(92,181,230,.12);transform:rotate(35deg) scaleX(.78);animation:orbit 7s linear infinite}
+.boot-ring{position:absolute;inset:-17px;border:1px solid rgba(114,190,235,.22);border-radius:50%;transform:rotateX(68deg);animation:orbit 5s linear infinite}
+.boot-copy{position:absolute;top:calc(50% + 112px);text-align:center;letter-spacing:.32em;font-size:11px;color:#b6c9d9}
+.boot-copy small{display:block;margin-top:10px;color:#65788a;letter-spacing:.18em;font-size:9px}
+@keyframes morph{0%,100%{border-radius:42% 58% 64% 36% / 42% 39% 61% 58%;transform:rotate(0) scale(1)}50%{border-radius:62% 38% 42% 58% / 55% 61% 39% 45%;transform:rotate(18deg) scale(1.06)}}
+@keyframes orbit{to{transform:rotate(395deg)}}
+@keyframes coreFloat{50%{transform:translateY(-9px) scale(1.025)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+#ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.ambient-glow{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(90px);opacity:.12;background:#277cb8;top:15%;left:-170px}
+.ambient-glow.two{background:#8c6b43;top:65%;left:auto;right:-200px;width:300px;height:300px;opacity:.09}
+.wrap{width:min(1040px,100%);margin:auto;padding:0 18px 60px}
+.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{font-size:12px;letter-spacing:.24em;font-weight:800;color:#dce8f5}
+.brand span{color:var(--blue)}
+.live{font-size:10px;color:#8ca2b5;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:#76d5b2;box-shadow:0 0 12px #76d5b2}
+.hero{padding:74px 0 48px;min-height:390px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px}
+.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,82px);line-height:.98;letter-spacing:-.055em;margin:17px 0 16px;font-weight:850}
+h1 em{font-style:normal;color:#91bce0}
+.hero p{color:#a7b4c2;line-height:1.85;max-width:540px;font-size:14px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:1px solid rgba(150,190,220,.22);border-radius:11px;padding:11px 16px;color:#eaf4ff;background:linear-gradient(135deg,rgba(58,91,122,.45),rgba(20,29,40,.75));box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12px;transition:transform .18s,border-color .18s,background .18s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#3977a8,#24445f);border-color:rgba(133,201,244,.42)}
+.btn.ghost{background:rgba(255,255,255,.035)}
+.hero-art{height:260px;display:grid;place-items:center;position:relative}
+.hero-art:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(113,183,222,.18);border-radius:50%;box-shadow:0 0 60px rgba(68,145,195,.08),inset 0 0 50px rgba(68,145,195,.05)}
+.hero-art:after{content:"";position:absolute;width:285px;height:95px;border:1px solid rgba(125,190,230,.2);border-radius:50%;transform:rotate(-27deg)}
+.orb{width:145px;height:145px;border-radius:43% 57% 58% 42% / 43% 44% 56% 57%;background:radial-gradient(circle at 30% 24%,#8294a2 0,#34414e 14%,#121a24 43%,#05070a 76%);box-shadow:inset 12px 9px 24px rgba(220,240,255,.19),inset -18px -20px 30px #000,0 0 45px rgba(65,151,206,.24);animation:morph 8s ease-in-out infinite,coreFloat 5s ease-in-out infinite;position:relative}
+.orb:after{content:"";position:absolute;inset:17px;border:1px solid rgba(125,207,244,.42);border-radius:inherit;filter:blur(.3px)}
+.orb-label{position:absolute;bottom:0;font-size:9px;letter-spacing:.3em;color:#6e8295}
+.section{margin:18px 0 22px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px;gap:12px}
+.section-head h2{font-size:19px;margin:0;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:10px;letter-spacing:.12em}
+.panel{background:linear-gradient(145deg,rgba(26,34,45,.82),rgba(12,17,24,.86));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px}
+.profile{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}
+.avatar-stage{height:190px;border-radius:15px;background:radial-gradient(circle at 50% 38%,rgba(104,161,199,.22),transparent 62%),linear-gradient(145deg,#172432,#0b1017);display:grid;place-items:center;overflow:hidden;position:relative}
+.avatar-stage:after{content:"";position:absolute;bottom:18px;width:100px;height:13px;background:#000;filter:blur(12px);border-radius:50%}
+.avatar{--s:1;width:104px;height:150px;position:relative;z-index:1;transform:scale(var(--s)) rotateY(0deg);transform-style:preserve-3d;transition:transform .35s}
+.head{position:absolute;top:5px;left:24px;width:58px;height:59px;border-radius:45% 45% 48% 48%;background:linear-gradient(120deg,#f0c9aa,#c99275);box-shadow:inset -7px -4px 9px rgba(80,40,25,.18)}
+.hair{position:absolute;top:-5px;left:20px;width:66px;height:34px;border-radius:55% 55% 25% 25%;background:repeating-linear-gradient(100deg,#111820 0 8px,#202a34 9px 12px);clip-path:polygon(5% 20%,18% 0,33% 8%,45% 0,62% 9%,78% 0,98% 20%,92% 80%,80% 68%,69% 82%,55% 67%,43% 83%,30% 67%,15% 82%,8% 65%)}
+.glasses{position:absolute;top:25px;left:29px;width:49px;height:15px;border:2px solid #151b23;border-radius:5px;z-index:3}
+.glasses:after{content:"";position:absolute;left:21px;top:-2px;height:12px;border-left:2px solid #151b23}
+.neck{position:absolute;top:57px;left:45px;width:18px;height:15px;background:#c99275}
+.body3d{position:absolute;top:68px;left:13px;width:82px;height:66px;border-radius:18px 18px 8px 8px;background:linear-gradient(100deg,#9b2735,#263f65 55%,#142b47);box-shadow:inset 7px 0 10px rgba(255,255,255,.12),inset -8px 0 12px rgba(0,0,0,.25)}
+.body3d:before{content:"";position:absolute;top:7px;left:34px;width:15px;height:14px;border-top:2px solid #d5dce4;opacity:.8}
+.arm{position:absolute;top:75px;width:17px;height:49px;background:#243c5a;border-radius:12px}
+.arm.l{left:4px;transform:rotate(8deg)}.arm.r{right:4px;transform:rotate(-8deg)}
+.legs{position:absolute;top:128px;left:28px;width:50px;height:22px;border-left:19px solid #26384d;border-right:19px solid #26384d}
+.person-meta h3{font-size:22px;margin:0 0 8px}
+.person-meta .sub{font-size:10px;color:var(--cyan);letter-spacing:.16em}
+.person-meta p{font-size:12px;line-height:1.9;color:#aab6c3;margin:12px 0}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:10px;color:#b9d8ed;border:1px solid rgba(114,183,224,.2);background:rgba(77,133,173,.1);border-radius:20px;padding:5px 9px}
+.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.stat{font-size:25px;font-weight:750;letter-spacing:-.04em}.stat small{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0}
+.muted{color:var(--muted);font-size:11px;line-height:1.8}
+.outfit-preview{height:145px;border-radius:12px;background:radial-gradient(circle at 50% 30%,rgba(85,142,185,.2),transparent 60%),#0d141d;display:grid;place-items:center;overflow:hidden}
+.outfit-doll{width:70px;height:105px;position:relative;transform:scale(1.05)}
+.outfit-doll .head{left:17px;width:37px;height:39px;top:0}
+.outfit-doll .hair{left:14px;width:43px;height:24px;top:-3px}
+.outfit-doll .glasses{left:18px;top:15px;width:34px;height:10px;border-width:1.5px}
+.outfit-doll .body3d{top:43px;left:8px;width:55px;height:43px;border-radius:12px 12px 5px 5px}
+.outfit-doll .arm{top:49px;height:33px;width:11px}
+.outfit-doll .arm.l{left:2px}.outfit-doll .arm.r{right:2px}
+.outfit-doll .legs{top:84px;left:18px;width:34px;height:19px;border-left-width:13px;border-right-width:13px}
+.outfit-name{font-size:12px;text-align:center;margin-top:10px;color:#c8d8e6}
+.outfit-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.gamebox{min-height:190px}
+.question{font-size:27px;font-weight:750;text-align:center;margin:20px 0;color:#e9f4ff}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.answer{padding:12px;border:1px solid var(--line);border-radius:10px;background:#17212c;color:#e7f1fb}.answer:disabled{cursor:default}
+.answer.good{border-color:#57b995;background:rgba(50,140,105,.2)}.answer.bad{border-color:#cf7373;background:rgba(160,60,60,.2)}
+.gamebar{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.chalk-area{height:190px;background:linear-gradient(145deg,#172b30,#101b22);border:1px solid rgba(119,201,185,.18);border-radius:13px;position:relative;overflow:hidden;touch-action:manipulation}
+.target{position:absolute;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f4d8a1,#8f6740 70%);box-shadow:0 0 18px rgba(217,171,105,.25);font-size:19px;user-select:none;touch-action:manipulation}
+.chatlog{height:210px;overflow:auto;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px;margin:12px 0}
+.msg{max-width:88%;padding:9px 11px;border-radius:12px;margin:7px 0;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:#1b2a38;color:#dceaf6;border-bottom-left-radius:3px}
+.msg.user{background:#285578;color:white;margin-left:auto;border-bottom-right-radius:3px}
+.chatrow{display:flex;gap:8px}
+.field{min-width:0;flex:1;background:#0b1118;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;outline:none;font-size:12px}
+.field:focus{border-color:#609cc6}
+.btn:focus-visible,.answer:focus-visible,.field:focus-visible,.target:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.status{font-size:10px;color:#92a6b7;margin-top:8px;line-height:1.6}
+.footer{padding:30px 0 10px;text-align:center;color:#647487;font-size:10px;letter-spacing:.12em}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#dceaf4;color:#101923;padding:10px 15px;border-radius:10px;font-size:12px;z-index:120;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(max-width:650px){
+ .hero{grid-template-columns:1fr;padding:52px 0 24px;gap:5px;min-height:auto}
+ .hero-art{height:185px;grid-row:1}
+ .hero-art:before{width:165px;height:165px}.hero-art:after{width:210px;height:68px}
+ .orb{width:105px;height:105px}
+ .hero-copy{text-align:center}.hero-copy p{margin-left:auto;margin-right:auto}
+ .hero-actions{justify-content:center}
+ .profile{grid-template-columns:1fr}.avatar-stage{height:170px}
+ .avatar{--s:.9}
+ .grid2{grid-template-columns:1fr}
+ .wrap{padding-left:14px;padding-right:14px}
+ .panel{padding:14px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(16,22,30,.94)}
+ .wrap{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .tag,.muted,.status{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite" aria-label="正在启动">
+  <div class="boot-grid" aria-hidden="true"></div><div class="boot-core" aria-hidden="true"><div class="boot-ring"></div></div>
+  <div class="boot-copy">WANG ZHI XIAN<small>INITIALIZING PERSONAL UNIVERSE</small></div>
+</div>
+<div id="ambient" aria-hidden="true"><div class="ambient-glow"></div><div class="ambient-glow two"></div></div>
+<div class="wrap">
+<header class="topbar"><div class="brand">WZX<span> / </span>UNIVERSE</div><div class="live"><i class="dot" aria-hidden="true"></i> PERSONAL SPACE · ONLINE</div></header>
+
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow">A SMALL UNIVERSE · CLASS OF 2026</div>
+  <h1>WANG<br><em>ZHI XIAN.</em></h1>
+  <p>一个看起来安静的普通高中生，和一个装着游戏、数学、音乐与奇怪脑洞的小宇宙。欢迎进入王智贤的个人数字空间。</p>
+  <div class="hero-actions"><button class="btn primary" onclick="go('profile')">进入档案 ↗</button><button class="btn ghost" onclick="go('games')">启动游戏中心</button></div>
+ </div>
+ <div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="orb-label">CORE SYSTEM · WZX-01</div></div>
+</section>
+
+<section class="section" id="profile">
+ <div class="section-head"><h2>01 / PERSONNEL FILE</h2><p>个人档案 · PROFILE</p></div>
+ <div class="panel profile">
+  <div class="avatar-stage"><div class="avatar" id="avatar" aria-hidden="true"><div class="head"></div><div class="hair"></div><div class="glasses"></div><div class="neck"></div><div class="body3d" id="uniform"></div><div class="arm l"></div><div class="arm r"></div><div class="legs"></div></div></div>
+  <div class="person-meta">
+   <div class="sub">STUDENT / MATH ENTHUSIAST</div><h3>王智贤 <span style="font-size:11px;color:#8194a7;font-weight:400">WANG ZHI XIAN</span></h3>
+   <p>济南新城实验高中 · 高三学生。短发、黑框眼镜，平时安静斯文；数学思维在线，课堂偶尔进入“省电模式”，夜晚却容易精神满格。现实里的做题家，网络世界里的探索者。</p>
+   <div class="tags"><span class="tag">数学学霸</span><span class="tag">秒睡神技</span><span class="tag">夜间活跃</span><span class="tag">Minecraft</span><span class="tag">FPS 游戏</span><span class="tag">伤感音乐</span></div>
+   <div class="profile-actions"><button class="btn primary" onclick="copyProfile()">复制人物档案</button><button class="btn ghost" onclick="avatarReact()">人物互动</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="closet">
+ <div class="section-head"><h2>02 / CHARACTER LAB</h2><p>人物实验室 · OUTFIT</p></div>
+ <div class="panel">
+  <div class="grid2">
+   <div><div class="outfit-preview"><div class="outfit-doll" id="outfitDoll"><div class="head"></div><div class="hair"></div><div class="glasses"></div><div class="body3d" id="outfitBody"></div><div class="arm l"></div><div class="arm r"></div><div class="legs"></div></div></div><div class="outfit-name" id="outfitName">经典红蓝校服</div></div>
+   <div><div class="stat" id="outfitCount">01 <small>/ 30 OUTFITS</small></div><p class="muted">轻量级 3D 视觉人物模型。可切换 30 组配色与服装主题，不加载外部模型，不依赖 WebGPU。</p><div class="outfit-controls"><button class="btn" onclick="changeOutfit(-1)">上一套</button><button class="btn primary" onclick="randomOutfit()">随机穿搭</button><button class="btn" onclick="changeOutfit(1)">下一套</button></div><div class="outfit-controls"><button class="btn ghost" onclick="rotateAvatar(-1)">左旋</button><button class="btn ghost" onclick="rotateAvatar(1)">右旋</button></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <div class="section-head"><h2>03 / WZX ARCADE</h2><p>游戏中心 · MINI GAMES</p></div>
+ <div class="grid2">
+  <div class="panel gamebox">
+   <div class="section-head"><h3 style="font-size:15px;margin:0">数学挑战</h3><p>MATH PROTOCOL</p></div>
+   <div class="gamebar"><span>累计得分：<b id="mathScore">0</b></span><span id="mathRound">ROUND 0</span></div>
+   <div class="question" id="mathQuestion">准备好了吗？</div><div class="answers" id="answers"><button class="answer" style="grid-column:1/-1" onclick="nextMath()">开始挑战</button></div>
+   <p class="muted" id="mathFeedback">答对得 10 分，连续挑战刷新纪录。</p>
+  </div>
+  <div class="panel gamebox">
+   <div class="section-head"><h3 style="font-size:15px;margin:0">粉笔大战</h3><p>REACTION TEST</p></div>
+   <div class="gamebar"><span>得分：<b id="chalkScore">0</b></span><span>连击：<b id="chalkCombo">0</b></span></div>
+   <div class="chalk-area" id="chalkArea"><button type="button" class="target" id="target" tabindex="0" aria-label="点击目标，按回车或空格命中" onclick="hitTarget(event)">✦</button></div>
+   <div class="outfit-controls"><button class="btn primary" onclick="startChalk()">开始 / 继续</button><button class="btn" onclick="resetChalk()">重置</button></div>
+   <p class="muted">点击移动目标获得分数。连续命中可增加连击奖励。</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="ai">
+ <div class="section-head"><h2>04 / WZX INTELLIGENCE</h2><p>AI 对话 · CLOUD READY</p></div>
+ <div class="panel">
+  <div class="eyebrow">PERSONAL AI ASSISTANT</div>
+  <div class="chatlog" id="chatlog" aria-live="polite"><div class="msg bot">我的老天爷啊，系统上线了。你好，我是 WZX 助手。当前默认使用本地智能回复；配置安全云端接口后，可以切换为真正的大语言模型。</div></div>
+  <div class="chatrow"><input class="field" id="chatInput" maxlength="500" placeholder="输入你想聊的内容…" autocomplete="off"><button class="btn primary" id="chatSend" type="button" onclick="sendChat()">发送</button></div>
+  <div class="status" id="aiStatus">当前模式：本地智能关键词回复 · 无需注册、无需密钥、离线也能使用。云端 AI 可在代码中配置安全中转地址。</div>
+  <div class="outfit-controls"><button class="btn ghost" onclick="clearChat()">清空对话</button><button class="btn ghost" onclick="toggleCloudHelp()">云端 AI 接入说明</button></div>
+  <div class="muted hidden" id="cloudHelp" style="margin-top:12px">接入方式：部署自己的 HTTPS 中转服务（例如 Cloudflare Worker），在下方代码的 CLOUD_API_URL 中填写中转地址。中转服务端保存模型 API 密钥，网页端绝不能写入密钥。接口示例：POST JSON {\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}，返回 JSON {\"reply\":\"模型回答\"}。未配置或请求失败时自动回退本地回复。</div>
+ </div>
+</section>
+
+<section class="section" id="community">
+ <div class="section-head"><h2>05 / COMMUNITY LINK</h2><p>互动中心 · FEEDBACK</p></div>
+ <div class="panel">
+  <p class="muted">想参与人物评选、留下想说的话？问卷会在新页面打开。问卷服务由腾讯问卷提供。</p>
+  <div class="outfit-controls"><a class="btn primary" href="https://wj.qq.com/s2/28866615/u7r0/" target="_blank" rel="noopener noreferrer">打开互动问卷 A ↗</a><a class="btn" href="https://wj.qq.com/s2/28866665/fn68/" target="_blank" rel="noopener noreferrer">打开互动问卷 B ↗</a></div>
+ </div>
+</section>
+
+<footer class="footer">WZX UNIVERSE · BUILT FOR THE CURIOUS · GITHUB PAGES READY</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ===================== CONFIG =====================
+   留空即可使用本地智能回复。若配置云端，请填写自己部署的 HTTPS 中转接口。
+   不要把任何模型 API Key 写进这个公开 HTML 文件。
+*/
+const CLOUD_API_URL = "";
+const $ = id => document.getElementById(id);
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2100)}
+function go(id){$(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
+function safeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+function readStore(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+window.addEventListener("load",()=>{setTimeout(()=>{const b=$("boot");if(!b)return;b.classList.add("done");setTimeout(()=>b.remove(),700)},650)});
+
+/* Character and 30 outfits */
+const outfits=[
+ ["经典红蓝校服","#9b2735","#263f65"],["米白羽绒服","#d8d5c9","#58606b"],["黑色连帽卫衣","#202832","#151b24"],["深蓝运动服","#244c78","#172d49"],["灰色卫衣","#858d96","#333d49"],
+ ["纯黑机能风","#151a20","#252e39"],["白色简约外套","#e2e5e8","#5d6875"],["墨绿色夹克","#365344","#273b32"],["藏青针织衫","#263a53","#182638"],["卡其风衣","#a28a68","#4d5a67"],
+ ["银灰宇航服","#aab7c4","#536779"],["深空探索服","#35485b","#192938"],["未来战术装","#394653","#1a2632"],["蓝白运动装","#3b81a9","#e2e9ed"],["黑金礼服","#24232b","#9a8054"],
+ ["校园社团装","#49708b","#d2d9dc"],["冬日棉服","#d4d1c8","#3d4b5d"],["复古棒球服","#243b5c","#a63d43"],["极简衬衫","#d9dfe3","#425267"],["户外冲锋衣","#3d625e","#252f3a"],
+ ["电竞队服","#252e48","#3d7caa"],["像素冒险家","#53744f","#443c30"],["暗夜斗篷","#252b39","#151922"],["浅蓝校服款","#6d9dbb","#d5e0e8"],["酒红休闲装","#713b49","#252b38"],
+ ["沙色工装","#a18b68","#3c4852"],["冰川蓝外套","#7caabd","#354b60"],["深灰大衣","#515a64","#222a33"],["红黑运动服","#a23d45","#202c3b"],["银蓝未来装","#738da5","#263b54"]
+];
+function clampOutfit(n){n=Number.isInteger(n)?n:0;return ((n%outfits.length)+outfits.length)%outfits.length}
+let outfitIndex=clampOutfit(readStore("wzx_outfit",0)),rotation=0;
+function renderOutfit(){
+ const o=outfits[outfitIndex];$("outfitBody").style.background=`linear-gradient(100deg,${o[1]},${o[2]})`;
+ $("uniform").style.background=`linear-gradient(100deg,${o[1]},${o[2]})`;
+ $("outfitName").textContent=o[0];$("outfitCount").innerHTML=String(outfitIndex+1).padStart(2,"0")+' <small>/ 30 OUTFITS</small>';
+ safeStore("wzx_outfit",outfitIndex);
+}
+function changeOutfit(n){outfitIndex=clampOutfit(outfitIndex+n);renderOutfit()}
+function randomOutfit(){let n;do{n=Math.floor(Math.random()*outfits.length)}while(n===outfitIndex);outfitIndex=n;renderOutfit();toast("穿搭已切换")}
+function rotateAvatar(n){rotation+=n*22;$("avatar").style.transform=`scale(var(--s)) rotateY(${rotation}deg)`}
+function avatarReact(){$("avatar").animate([{transform:`scale(var(--s)) rotateY(${rotation}deg) translateY(0)`},{transform:`scale(var(--s)) rotateY(${rotation+8}deg) translateY(-12px)`},{transform:`scale(var(--s)) rotateY(${rotation}deg) translateY(0)`}],{duration:520,easing:"ease-out"});toast("我的老天爷啊！")}
+renderOutfit();
+
+/* Copy profile */
+async function copyProfile(){
+ const text="王智贤 / WANG ZHI XIAN\n济南新城实验高中 · 高三学生\n特点：数学学霸、短发眼镜、课堂秒睡、夜间活跃\n兴趣：Minecraft、FPS游戏、音乐与游戏世界";
+ try{await navigator.clipboard.writeText(text);toast("人物档案已复制")}catch(e){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("人物档案已复制")}catch(_){toast("复制失败，请手动复制")}t.remove()}
+}
+
+/* Math game */
+let mathScore=readStore("wzx_math_score",0),mathRound=0,mathAnswer=null,mathLocked=true;
+$("mathScore").textContent=mathScore;
+function nextMath(){
+ const ops=["+","−","×"],op=ops[Math.floor(Math.random()*ops.length)];
+ let a=1+Math.floor(Math.random()*20),b=1+Math.floor(Math.random()*20),ans;
+ if(op==="+")ans=a+b;else if(op==="−"){if(b>a)[a,b]=[b,a];ans=a-b}else ans=a*b;
+ mathAnswer=ans;mathLocked=false;mathRound++;$("mathRound").textContent="ROUND "+mathRound;
+ $("mathQuestion").textContent=`${a} ${op} ${b} = ?`;
+ const set=new Set([ans]);let guard=0;while(set.size<4&&guard++<200){const v=ans+Math.floor(Math.random()*21)-10;if(v>=0&&v!==ans)set.add(v)}for(let candidate=0;set.size<4;candidate++){set.add(candidate)}
+ const arr=[...set].sort(()=>Math.random()-.5);$("answers").innerHTML="";
+ arr.forEach(v=>{const b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>answerMath(v,b);$("answers").appendChild(b)});
+ $("mathFeedback").textContent="请选择正确答案。";
+}
+function answerMath(v,btn){if(mathLocked)return;mathLocked=true;const buttons=[...$("answers").children];buttons.forEach(b=>{b.disabled=true;if(Number(b.textContent)===mathAnswer){b.classList.add("good");b.textContent+=" ✓"}});
+ if(v===mathAnswer){mathScore+=10;$("mathFeedback").textContent="正确！+10 分，继续保持。";}else{$("mathFeedback").textContent=`再接再厉，正确答案是 ${mathAnswer}。`;btn.classList.add("bad");btn.textContent+=" ✗"}
+ $("mathScore").textContent=mathScore;safeStore("wzx_math_score",mathScore);
+ const next=document.createElement("button");next.className="answer";next.style.gridColumn="1/-1";next.textContent="下一题";next.onclick=nextMath;$("answers").appendChild(next);
+}
+
+/* Reaction game */
+let chalkTimer=null,chalkScore=0,chalkCombo=0,chalkPlaying=false;
+function moveTarget(){const area=$("chalkArea"),target=$("target");const maxX=Math.max(0,area.clientWidth-46),maxY=Math.max(0,area.clientHeight-46);target.style.left=Math.floor(Math.random()*maxX)+"px";target.style.top=Math.floor(Math.random()*maxY)+"px"}
+function startChalk(){chalkPlaying=true;clearInterval(chalkTimer);moveTarget();chalkTimer=setInterval(moveTarget,1050);toast("挑战开始！")}
+function hitTarget(e){e.stopPropagation();if(!chalkPlaying){toast("先点击开始 / 继续");return}chalkCombo++;chalkScore+=chalkCombo>=5?15:chalkCombo>=3?10:5;$("chalkScore").textContent=chalkScore;$("chalkCombo").textContent=chalkCombo;moveTarget()}
+$("chalkArea").addEventListener("click",e=>{if(chalkPlaying&&e.target!==$("target")){chalkCombo=0;$("chalkCombo").textContent="0"}});
+function resetChalk(){chalkPlaying=false;clearInterval(chalkTimer);chalkScore=0;chalkCombo=0;$("chalkScore").textContent="0";$("chalkCombo").textContent="0";const area=$("chalkArea"),target=$("target");target.style.left=Math.round(Math.max(0,area.clientWidth-target.offsetWidth)/2)+"px";target.style.top=Math.round(Math.max(0,area.clientHeight-target.offsetHeight)/2)+"px"}
+resetChalk();
+
+/* Local smart reply + optional cloud model */
+const memory=[];
+function localReply(input){
+ const s=input.toLowerCase();
+ const rules=[
+  [/你好|嗨|在吗|hello/,"在的在的。我的老天爷啊，今天有什么新任务？"],
+  [/数学|题|函数|导数|考试|学习/,"数学这块我可以陪你捋思路。先把条件拆开，别急着硬算。你把具体题目发来，我们一步一步分析。"],
+  [/睡觉|困|上课|秒睡|熬夜/,"课堂省电模式启动了是吧。高三也要记得给自己留点休息时间，别把熬夜当成长期技能。"],
+  [/游戏|minecraft|我的世界|mc|暗区|fps/,"游戏世界确实有意思。Minecraft 负责创造，FPS 负责反应和判断——今天准备聊哪一款？"],
+  [/音乐|歌|emo|伤感/,"有些歌就是适合在安静的时候听。你最近单曲循环的是哪首？"],
+  [/网站|网页|代码|html|github/,"网站开发先保证稳定，再追求效果。这个页面采用轻量 CSS 动画，不依赖 WebGPU，也没有外部框架。"],
+  [/你是谁|你叫什么|身份/,"我是 WZX 助手，一个带点王智贤风格的个人主页 AI。当前使用本地智能回复。"],
+  [/你好玩|666|nb|牛/,"666，这波可以。我的老天爷啊，确实有点东西。"],
+  [/压力|烦|难过|累/,"听起来最近事情不少。先不用急着把所有事都解决，找一件最容易处理的小事开始，也可以找信任的人聊聊。"]
+ ];
+ for(const [re,reply] of rules)if(re.test(s))return reply;
+ const fallback=["不是，等一下，让我捋捋。你这个问题可以再展开一点。","我的老天爷啊，这个角度有意思。你最想先解决哪一部分？","收到。我们把问题拆小一点，一步一步来。","666，话题切换成功。再给我一点上下文，我能回答得更准确。"];
+ return fallback[Math.floor(Math.random()*fallback.length)];
+}
+function addMessage(role,text){const d=document.createElement("div");d.className="msg "+role;d.textContent=text;$("chatlog").appendChild(d);$("chatlog").scrollTop=$("chatlog").scrollHeight}
+async function sendChat(){
+ const input=$("chatInput"),text=input.value.trim();if(!text)return;input.value="";addMessage("user",text);memory.push({role:"user",content:text});if(memory.length>12)memory.splice(0,memory.length-12);
+ const send=$("chatSend");send.disabled=true;send.textContent="…";
+ try{
+  if(CLOUD_API_URL){
+   const controller=new AbortController();const timeoutId=setTimeout(()=>controller.abort(),12000);let response;try{response=await fetch(CLOUD_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:memory}),signal:controller.signal})}finally{clearTimeout(timeoutId)}
+   if(!response.ok)throw new Error("cloud");
+   const data=await response.json();const reply=String(data.reply||data.content||"模型没有返回内容");addMessage("bot",reply);memory.push({role:"assistant",content:reply});$("aiStatus").textContent="当前模式：云端大语言模型";
+  }else{const reply=localReply(text);addMessage("bot",reply);memory.push({role:"assistant",content:reply});}
+ }catch(e){addMessage("bot",localReply(text)+"（云端暂时不可用，已自动切回本地回复。）");$("aiStatus").textContent="云端连接失败，已自动回退本地智能回复。"}
+ finally{send.disabled=false;send.textContent="发送"}
+}
+$("chatInput").addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.isComposing||e.keyCode===229)return;e.preventDefault();sendChat()});
+function clearChat(){$("chatlog").innerHTML="";memory.length=0;addMessage("bot","对话已清空。重新开始吧。")}
+function toggleCloudHelp(){$("cloudHelp").classList.toggle("hidden")}
+</script>
+</body>
+</html>
